@@ -1,4 +1,4 @@
-# UC_AutoMaiL 公式サイトの下書き
+# UC_AutoMaiL 公式サイト
 
 DS版・BP版のチュートリアル、練習用CSV、誤差評価の考え方、Letter・Full Paper・Tech. Noteを案内する静的サイトです。`index.html` をブラウザーで開くと確認できます。
 
