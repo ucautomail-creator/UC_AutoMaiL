@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UC_AutoMaiLの公式サイト案。DS版・BP版の使い方、試せるCSV、モデル比較と誤差評価の技術資料。">
+  <meta name="theme-color" content="#f5f7fa">
+  <title>UC_AutoMaiL｜機械学習の比較と誤差評価</title>
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="css/site.css">
+  <script defer src="js/forecast-data.js"></script>
+  <script defer src="js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">本文へ移動</a>
+
+  <aside class="sidebar" aria-label="サイトメニュー">
+    <div class="brand-row">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true">U<span>C</span></span>
+        <span>UC_AutoMaiL</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>メニュー</button>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="主ナビゲーション">
+      <a href="#overview" aria-current="location">概要</a>
+      <p>使い方</p>
+      <a href="#get-started">導入・チュートリアル</a>
+      <a href="#samples">サンプルデータ</a>
+      <p>プロジェクト</p>
+      <a href="#approach">評価の考え方</a>
+      <a href="#papers">論文・技術資料</a>
+      <a href="#feedback">お問い合わせ</a>
+    </nav>
+    <div class="side-footer">
+      <a href="https://github.com/okamasaya/DIY_AutoML">開発リポジトリ</a>
+      <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/LICENSE">MITライセンス</a>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="utility">
+      <span>UC_AutoMaiL 公式サイト案</span>
+      <div>
+        <a href="https://github.com/okamasaya/DIY_AutoML">GitHub</a>
+        <a class="utility-action" href="#get-started">ダウンロード</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="overview" class="hero container" aria-labelledby="overview-title">
+        <div class="hero-copy">
+          <p class="category">オープンソースのAutoML</p>
+          <h1 id="overview-title">機械学習の比較と<br>誤差評価</h1>
+          <p class="intro">同じ条件でモデルを比べ、どのデータで予測が外れたかまで確認できます。Pythonで条件を指定するDS版と、CSVからExcelまで画面で操作するBP版を用意しています。</p>
+          <div class="actions">
+            <a class="button primary" href="#get-started">使い始める</a>
+            <a class="button secondary" href="#samples">サンプルを試す</a>
+          </div>
+        </div>
+
+        <figure class="forecast" aria-labelledby="forecast-title">
+          <header class="forecast-heading">
+            <div>
+              <p class="category">時系列の評価例</p>
+              <h2 id="forecast-title">AirPassengers</h2>
+              <p class="chart-subtitle">3か月先の予測と公称95%区間</p>
+            </div>
+            <div id="chart-periods" class="segmented" role="group" aria-label="表示する保留期間" hidden>
+              <button type="button" data-window="0" aria-pressed="true">第1期</button>
+              <button type="button" data-window="1" aria-pressed="false">第2期</button>
+              <button type="button" data-window="2" aria-pressed="false">第3期</button>
+            </div>
+          </header>
+          <div id="chart-body" class="chart-body" hidden>
+            <div class="chart-key" aria-hidden="true">
+              <span><i class="key-observed"></i>実測</span>
+              <span><i class="key-predicted"></i>予測</span>
+              <span><i class="key-interval"></i>予測区間</span>
+            </div>
+            <canvas id="forecast-chart" role="img" aria-label="第1期の予測と実測を比較する時系列グラフ"></canvas>
+            <p id="period-coverage" class="period-coverage" aria-live="polite">第1期の区間内は0 / 13件</p>
+          </div>
+          <div class="metrics">
+            <div><span>点予測のRMSE</span><strong>16.88 <small>千人</small></strong><span>直近値を使う基準は80.17千人</span></div>
+            <div><span>全期間の区間内</span><strong>9 <small>/ 39件</small></strong><a href="data/air-passengers-evidence.csv" download>評価行CSV</a></div>
+          </div>
+          <figcaption>点予測の誤差は小さくなりましたが、区間から外れた観測は時期ごとに偏りました。 <a href="https://github.com/okamasaya/DIY_AutoML/blob/f8441ec2766ddc1543771bdb76576ce200f92451/docs/EXPERIMENT_FAILURES.md">評価条件を見る</a></figcaption>
+        </figure>
+      </section>
+
+      <section id="get-started" class="section container" aria-labelledby="get-started-title">
+        <div class="section-heading">
+          <h2 id="get-started-title">使い始める</h2>
+          <p>「サルでも使えるUC_AutoMaiL（Which Even Monkeys Can Use）」で、Irisの分類と月次需要の予測を試せます。</p>
+        </div>
+        <div class="edition-grid">
+          <article class="edition">
+            <div class="edition-top">
+              <h3>DS版</h3>
+              <p>Python 3.12以降</p>
+            </div>
+            <p>Python APIとCLIで、分割、予測先、候補モデルを指定します。保存した評価結果から集計を見直せます。</p>
+            <div class="copy-box">
+              <code id="install-command">python -m pip install "uc-automail==0.4.1a3"</code>
+              <button id="copy-command" type="button" hidden>コピー</button>
+            </div>
+            <p id="copy-status" class="copy-status" role="status" hidden></p>
+            <div class="card-actions">
+              <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/tutorials/ds.md">DS版のチュートリアル</a>
+              <a href="https://pypi.org/project/uc-automail/0.4.1a3/">PyPI 0.4.1a3</a>
+            </div>
+          </article>
+          <article class="edition edition-bp">
+            <div class="edition-top">
+              <h3>BP版</h3>
+              <p>Windows・macOS</p>
+            </div>
+            <p>CSVを読み込み、画面で分類や時系列予測を実行します。グラフと各モデルの評価をExcelに保存できます。</p>
+            <div class="download-row">
+              <a class="button primary" href="https://github.com/okamasaya/DIY_AutoML/releases/tag/bp-v0.1.3">BP 0.1.3をダウンロード</a>
+            </div>
+            <div class="card-actions">
+              <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/tutorials/bp.md">BP版のチュートリアル</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/BP_DESKTOP.md">操作ガイド</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="samples" class="section container" aria-labelledby="samples-title">
+        <div class="section-heading">
+          <h2 id="samples-title">サンプルデータ</h2>
+          <p>CSVをダウンロードしてそのまま使えます。まず結果を出してから、予測先やモデル候補を変えて見比べてください。</p>
+        </div>
+        <div class="samples-grid">
+          <div class="sample-list">
+            <article class="sample">
+              <p class="category">分類</p>
+              <h3>Iris</h3>
+              <p>4つの計測値からアヤメの3種を分類します。候補の選定結果と、保留した行の誤分類をExcelで確認できます。</p>
+              <a href="data/iris.csv" download>IrisのCSVをダウンロード</a>
+            </article>
+            <article class="sample">
+              <p class="category">時系列予測</p>
+              <h3>月次需要</h3>
+              <p>合成した月次データから3か月先まで予測します。欠損ありのサンプルでは空欄と行の欠落を点検できます。</p>
+              <div class="text-links">
+                <a href="data/monthly-demand.csv" download>月次需要のCSV</a>
+                <a href="data/monthly-demand-missing.csv" download>欠損ありのCSV</a>
+                <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/bp">比較ガイドと出典</a>
+              </div>
+            </article>
+          </div>
+          <figure class="product-preview">
+            <a href="images/bp-monthly-demand.png" aria-label="BP版の月次需要予測の画面を拡大">
+              <img src="images/bp-monthly-demand.png" width="1060" height="880" loading="lazy" alt="BP版の時系列Lite。月次需要の実績と3期先までの予測を表示している画面">
+            </a>
+            <figcaption>BP版の時系列Liteで月次需要を予測した画面</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="approach" class="section container" aria-labelledby="approach-title">
+        <div class="section-heading">
+          <h2 id="approach-title">評価の考え方</h2>
+          <p>選定時の結果、保留データでの成績、予測が外れた行を残すと、次にどの条件を見直すか判断できます。</p>
+        </div>
+        <dl class="method-list">
+          <div>
+            <dt>同じ条件で比べる</dt>
+            <dd>学習と保留の分割を記録し、同じ行や予測起点で候補と単純な基準を比較します。</dd>
+          </div>
+          <div>
+            <dt>誤差の内訳を読む</dt>
+            <dd>平均の成績に加え、誤分類や期間別の外れ、予測区間の被覆率と幅を確認します。</dd>
+          </div>
+          <div>
+            <dt>失敗から条件を見直す</dt>
+            <dd>比較で負けた例や判断を保留した例も、評価条件と再実行手順をたどれる形で保存します。</dd>
+          </div>
+        </dl>
+        <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/UNCERTAINTY_DESIGN.md">不確かさの評価設計を読む</a>
+      </section>
+
+      <section id="papers" class="section container" aria-labelledby="papers-title">
+        <div class="section-heading">
+          <h2 id="papers-title">論文・技術資料</h2>
+          <p>α版の開発経緯、使い方、再現手順をまとめています。</p>
+        </div>
+        <div class="papers-grid">
+          <article class="paper">
+            <p class="category">全体を知る</p>
+            <h3>Letter</h3>
+            <p>開発の経緯、他のAutoMLとの比較、代表的な実行結果。</p>
+            <a href="papers/letter.pdf">PDFを読む（5ページ）</a>
+          </article>
+          <article class="paper">
+            <p class="category">利用者向け</p>
+            <h3>Full Paper</h3>
+            <p>DS・BPの使い方、誤差評価、状態推定とフィジカルAIへの展開。</p>
+            <a href="papers/full-paper.pdf">PDFを読む（16ページ）</a>
+          </article>
+          <article class="paper">
+            <p class="category">開発者・研究者向け</p>
+            <h3>Tech. Note</h3>
+            <p>失敗が起きた条件、改善の検証、未解決の問いと評価行をたどる手順。</p>
+            <a href="papers/tech-note.pdf">PDFを読む（34ページ）</a>
+          </article>
+        </div>
+        <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/tree/main/docs">文書と実験記録の一覧</a>
+      </section>
+
+      <section id="feedback" class="section container feedback" aria-labelledby="feedback-title">
+        <div>
+          <h2 id="feedback-title">お問い合わせ</h2>
+          <p>使っていて気づいたこと、再現できなかった結果、改善案はGitHub Issuesでお知らせください。検証の指摘は、使った版と条件があると確認しやすくなります。</p>
+        </div>
+        <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/issues">GitHub Issuesを開く</a>
+      </section>
+    </main>
+
+    <footer class="page-footer container">
+      <span>UC_AutoMaiL · DIY_AutoML Project</span>
+      <a href="#overview">ページ上部へ</a>
+    </footer>
+  </div>
+</body>
+</html>
