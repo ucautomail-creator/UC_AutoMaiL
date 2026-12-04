@@ -1,5 +1,9 @@
 "use strict";
 
+const theme = getComputedStyle(document.documentElement);
+const themeColor = theme.getPropertyValue("--rail").trim();
+if (themeColor) document.querySelector('meta[name="theme-color"]').content = themeColor;
+
 const nav = document.querySelector("#site-nav");
 const menuButton = document.querySelector("#menu-toggle");
 const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
@@ -88,6 +92,18 @@ const periods = document.querySelector("#chart-periods");
 const coverage = document.querySelector("#period-coverage");
 const windowButtons = [...periods.querySelectorAll("button")];
 
+function chartColor(name, fallback) {
+  return theme.getPropertyValue("--chart-" + name).trim() || fallback;
+}
+
+const forecastColors = {
+  label: chartColor("label", "#475b6f"),
+  grid: chartColor("grid", "#e1e8ed"),
+  interval: chartColor("interval", "#d1e7e4"),
+  predicted: chartColor("predicted", "#096c68"),
+  observed: chartColor("observed", "#ad541c")
+};
+
 function drawForecast(rows) {
   const width = chart.clientWidth;
   const height = chart.clientHeight;
@@ -100,12 +116,12 @@ function drawForecast(rows) {
   const x = (index) => box.left + (box.right - box.left) * index / (rows.length - 1);
   const y = (value) => box.bottom - (box.bottom - box.top) * (value - 160) / (630 - 160);
   context.font = "12px 'Yu Gothic UI', Meiryo, system-ui, sans-serif";
-  context.fillStyle = "#475b6f";
+  context.fillStyle = forecastColors.label;
   context.fillText("旅客数（千人）", 3, 15);
   context.textAlign = "right";
 
   for (let value = 200; value <= 600; value += 100) {
-    context.strokeStyle = "#e1e8ed";
+    context.strokeStyle = forecastColors.grid;
     context.lineWidth = 1;
     context.beginPath();
     context.moveTo(box.left, y(value));
@@ -118,7 +134,7 @@ function drawForecast(rows) {
   rows.forEach((row, index) => context.lineTo(x(index), y(row[4])));
   [...rows].reverse().forEach((row, index) => context.lineTo(x(rows.length - 1 - index), y(row[3])));
   context.closePath();
-  context.fillStyle = "#d1e7e4";
+  context.fillStyle = forecastColors.interval;
   context.fill();
 
   function line(column, color) {
@@ -130,16 +146,16 @@ function drawForecast(rows) {
     context.stroke();
   }
 
-  line(2, "#096c68");
-  line(1, "#ad541c");
-  context.fillStyle = "#ad541c";
+  line(2, forecastColors.predicted);
+  line(1, forecastColors.observed);
+  context.fillStyle = forecastColors.observed;
   rows.forEach((row, index) => {
     context.beginPath();
     context.arc(x(index), y(row[1]), 2.05, 0, Math.PI * 2);
     context.fill();
   });
 
-  context.fillStyle = "#475b6f";
+  context.fillStyle = forecastColors.label;
   const end = rows.length - 1;
   const middle = Math.floor(end / 2);
   const dates = [[0, "left"], [middle, "center"], [end, "right"]];
