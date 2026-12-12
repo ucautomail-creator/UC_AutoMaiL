@@ -1,0 +1,21 @@
+.hero-identity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8rem;
+}
+
+.hero-identity img {
+  display: block;
+  width: clamp(5.5rem, 10vw, 9rem);
+  height: auto;
+  border-radius: .55rem;
+}
+
+.edition-top h3 small {
+  display: block;
+  margin-block-start: .2rem;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 550;
+}

@@ -1,6 +1,7 @@
 "use strict";
 
 const theme = getComputedStyle(document.documentElement);
+const english = document.documentElement.lang === "en";
 const themeColor = theme.getPropertyValue("--rail").trim();
 if (themeColor) document.querySelector('meta[name="theme-color"]').content = themeColor;
 
@@ -74,14 +75,16 @@ copyButton.hidden = false;
 copyButton.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(command.textContent.trim());
-    copyStatus.textContent = "インストールコマンドをコピーしました。";
+    copyStatus.textContent = english ? "Install command copied." : "インストールコマンドをコピーしました。";
   } catch {
     const selection = window.getSelection();
     const range = document.createRange();
     range.selectNodeContents(command);
     selection.removeAllRanges();
     selection.addRange(range);
-    copyStatus.textContent = "コマンドを選択しました。キーボードのコピー操作を使ってください。";
+    copyStatus.textContent = english
+      ? "Command selected. Use your keyboard shortcut to copy it."
+      : "コマンドを選択しました。キーボードのコピー操作を使ってください。";
   }
   copyStatus.hidden = false;
 });
@@ -117,7 +120,7 @@ function drawForecast(rows) {
   const y = (value) => box.bottom - (box.bottom - box.top) * (value - 160) / (630 - 160);
   context.font = "12px 'Yu Gothic UI', Meiryo, system-ui, sans-serif";
   context.fillStyle = forecastColors.label;
-  context.fillText("旅客数（千人）", 3, 15);
+  context.fillText(english ? "Passengers (thousands)" : "旅客数（千人）", 3, 15);
   context.textAlign = "right";
 
   for (let value = 200; value <= 600; value += 100) {
@@ -176,10 +179,14 @@ if (context && typeof forecastWindows !== "undefined") {
     windowButtons.forEach((button, position) => {
       button.setAttribute("aria-pressed", String(position === index));
     });
-    coverage.textContent = "第" + (index + 1) + "期の区間内は " + covered + " / " + rows.length + "件";
-    chart.setAttribute("aria-label",
-      rows[0][0] + "から" + rows.at(-1)[0] + "の3か月先予測と実測。区間内は"
-      + covered + "件、全" + rows.length + "件。");
+    const first = rows[0][0];
+    const last = rows.at(-1)[0];
+    coverage.textContent = english
+      ? `Period ${index + 1}: ${covered} of ${rows.length} observations inside the interval`
+      : `第${index + 1}期の区間内は ${covered} / ${rows.length}件`;
+    chart.setAttribute("aria-label", english
+      ? `Three-month-ahead forecasts and observations from ${first} to ${last}. ${covered} of ${rows.length} inside the interval.`
+      : `${first}から${last}の3か月先予測と実測。区間内は${covered}件、全${rows.length}件。`);
     drawForecast(rows);
   }
 
