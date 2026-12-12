@@ -3,8 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="UC_AutoMaiLの公式サイト案。DS版・BP版の使い方、試せるCSV、モデル比較と誤差評価の技術資料。">
+  <meta name="description" content="UC_AutoMaiLの公式サイト。CLI版・GUI版の使い方、試せるCSV、モデル比較と誤差評価の技術資料。">
   <meta name="theme-color" content="#f5f7fa">
+  <link rel="alternate" hreflang="en" href="en/">
+  <link rel="stylesheet" href="css/site-editions.css">
   <title>UC_AutoMaiL｜機械学習の比較と誤差評価</title>
   <link rel="icon" href="images/favicon.png" type="image/png">
   <link rel="stylesheet" href="css/site-dark.css">
@@ -40,8 +42,9 @@
 
   <div class="content">
     <header class="utility">
-      <span>UC_AutoMaiL 公式サイト案</span>
+      <span>UC_AutoMaiL 公式サイト</span>
       <div>
+        <a href="en/" lang="en" hreflang="en">English</a>
         <a href="https://github.com/okamasaya/DIY_AutoML">GitHub</a>
         <a class="utility-action" href="#get-started">ダウンロード</a>
       </div>
@@ -50,9 +53,12 @@
     <main id="main" tabindex="-1">
       <section id="overview" class="hero container" aria-labelledby="overview-title">
         <div class="hero-copy">
-          <p class="category">オープンソースのAutoML</p>
+          <div class="hero-identity">
+            <img src="images/ucautomail-emblem.jpg" alt="" width="144" height="144">
+            <p class="category">オープンソースのAutoML</p>
+          </div>
           <h1 id="overview-title">機械学習の比較と<br>誤差評価</h1>
-          <p class="intro">同じ条件でモデルを比べ、どのデータで予測が外れたかまで確認できます。Pythonで条件を指定するDS版と、CSVからExcelまで画面で操作するBP版を用意しています。</p>
+          <p class="intro">同じ条件でモデルを比べ、どのデータで予測が外れたかまで確認できます。コマンドラインとPython APIで使うCLI版、CSVからExcelまで画面で操作するGUI版を用意しています。</p>
           <div class="actions">
             <a class="button primary" href="#get-started">使い始める</a>
             <a class="button secondary" href="#samples">サンプルを試す</a>
@@ -97,7 +103,7 @@
         <div class="edition-grid">
           <article class="edition">
             <div class="edition-top">
-              <h3>DS版</h3>
+              <h3>CLI版 <small>旧DS版</small></h3>
               <p>Python 3.12以降</p>
             </div>
             <p>Python APIとCLIで、分割、予測先、候補モデルを指定します。保存した評価結果から集計を見直せます。</p>
@@ -107,21 +113,21 @@
             </div>
             <p id="copy-status" class="copy-status" role="status" hidden></p>
             <div class="card-actions">
-              <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/tutorials/ds.md">DS版のチュートリアル</a>
+              <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/tutorials/ds.md">CLI版のチュートリアル</a>
               <a href="https://pypi.org/project/uc-automail/0.4.1a3/">PyPI 0.4.1a3</a>
             </div>
           </article>
           <article class="edition edition-bp">
             <div class="edition-top">
-              <h3>BP版</h3>
+              <h3>GUI版 <small>旧BP版</small></h3>
               <p>Windows・macOS</p>
             </div>
             <p>CSVを読み込み、画面で分類や時系列予測を実行します。グラフと各モデルの評価をExcelに保存できます。</p>
             <div class="download-row">
-              <a class="button primary" href="https://github.com/okamasaya/DIY_AutoML/releases/tag/bp-v0.1.3">BP 0.1.3をダウンロード</a>
+              <a class="button primary" href="https://github.com/okamasaya/DIY_AutoML/releases/tag/bp-v0.1.4">GUI版 0.1.4をダウンロード</a>
             </div>
             <div class="card-actions">
-              <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/tutorials/bp.md">BP版のチュートリアル</a>
+              <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/tutorials/bp.md">GUI版のチュートリアル</a>
               <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/BP_DESKTOP.md">操作ガイド</a>
             </div>
           </article>
@@ -153,10 +159,10 @@
             </article>
           </div>
           <figure class="product-preview">
-            <a href="images/bp-monthly-demand.png" aria-label="BP版の月次需要予測の画面を拡大">
-              <img src="images/bp-monthly-demand.png" width="1060" height="880" loading="lazy" alt="BP版の時系列Lite。月次需要の実績と3期先までの予測を表示している画面">
+            <a href="images/bp-monthly-demand.png" aria-label="GUI版の月次需要予測の画面を拡大">
+              <img src="images/bp-monthly-demand.png" width="1060" height="880" loading="lazy" alt="GUI版の時系列Lite。月次需要の実績と3期先までの予測を表示している画面">
             </a>
-            <figcaption>BP版の時系列Liteで月次需要を予測した画面</figcaption>
+            <figcaption>GUI版の時系列Liteで月次需要を予測した画面</figcaption>
           </figure>
         </div>
       </section>
@@ -198,7 +204,7 @@
           <article class="paper">
             <p class="category">利用者向け</p>
             <h3>Full Paper</h3>
-            <p>手計算で学ぶ基礎理論、DS・BPの使い方、誤差評価とフィジカルAIへの展開。</p>
+            <p>手計算で学ぶ基礎理論、CLI版・GUI版の使い方、誤差評価とフィジカルAIへの展開。</p>
             <a href="papers/full-paper.pdf">PDFを読む（26ページ）</a>
           </article>
           <article class="paper">

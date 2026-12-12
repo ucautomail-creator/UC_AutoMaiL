@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare models, inspect evaluation errors, and try UC_AutoMaiL with sample CSVs, tutorials, and technical papers.">
+  <meta name="theme-color" content="#f5f7fa">
+  <link rel="alternate" hreflang="ja" href="../">
+  <link rel="stylesheet" href="../css/site-editions.css">
+  <title>UC_AutoMaiL | Compare models and evaluate uncertainty</title>
+  <link rel="icon" href="../images/favicon.png" type="image/png">
+  <link rel="stylesheet" href="../css/site-dark.css">
+  <script defer src="../js/forecast-data.js"></script>
+  <script defer src="../js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <aside class="sidebar" aria-label="Site menu">
+    <div class="brand-row">
+      <a class="brand" href="#overview">
+        <span class="brand-mark" aria-hidden="true">U<span>C</span></span>
+        <span>UC_AutoMaiL</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+    </div>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#overview" aria-current="location">Overview</a>
+      <p>Getting started</p>
+      <a href="#get-started">Install and try</a>
+      <a href="#samples">Sample data</a>
+      <p>Project</p>
+      <a href="#approach">Evaluation approach</a>
+      <a href="#papers">Papers and notes</a>
+      <a href="#feedback">Contact</a>
+    </nav>
+    <div class="side-footer">
+      <a href="https://github.com/okamasaya/DIY_AutoML">Source repository</a>
+      <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/LICENSE">MIT license</a>
+    </div>
+  </aside>
+
+  <div class="content">
+    <header class="utility">
+      <span>UC_AutoMaiL official site</span>
+      <div>
+        <a href="../" lang="ja" hreflang="ja">日本語</a>
+        <a href="https://github.com/okamasaya/DIY_AutoML">GitHub</a>
+        <a class="utility-action" href="#get-started">Downloads</a>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section id="overview" class="hero container" aria-labelledby="overview-title">
+        <div class="hero-copy">
+          <div class="hero-identity">
+            <img src="../images/ucautomail-emblem.jpg" alt="" width="144" height="144">
+            <p class="category">Open-source AutoML</p>
+          </div>
+          <h1 id="overview-title">Compare models<br>and evaluate uncertainty</h1>
+          <p class="intro">Compare models on shared evaluation data and inspect which predictions missed. Use the CLI edition from a terminal or through the Python API, or the GUI edition for a desktop workflow from CSV to Excel.</p>
+          <div class="actions">
+            <a class="button primary" href="#get-started">Get started</a>
+            <a class="button secondary" href="#samples">Try a sample</a>
+          </div>
+        </div>
+
+        <figure class="forecast" aria-labelledby="forecast-title">
+          <header class="forecast-heading">
+            <div>
+              <p class="category">Forecast evaluation example</p>
+              <h2 id="forecast-title">AirPassengers</h2>
+              <p class="chart-subtitle">Three-month-ahead forecasts and nominal 95% intervals</p>
+            </div>
+            <div id="chart-periods" class="segmented" role="group" aria-label="Held-out period" hidden>
+              <button type="button" data-window="0" aria-pressed="true">Period 1</button>
+              <button type="button" data-window="1" aria-pressed="false">Period 2</button>
+              <button type="button" data-window="2" aria-pressed="false">Period 3</button>
+            </div>
+          </header>
+          <div id="chart-body" class="chart-body" hidden>
+            <div class="chart-key" aria-hidden="true">
+              <span><i class="key-observed"></i>Observed</span>
+              <span><i class="key-predicted"></i>Forecast</span>
+              <span><i class="key-interval"></i>Prediction interval</span>
+            </div>
+            <canvas id="forecast-chart" role="img" aria-label="Forecast and observations for the first held-out period"></canvas>
+            <p id="period-coverage" class="period-coverage" aria-live="polite">Period 1: 0 of 13 observations inside the interval</p>
+          </div>
+          <div class="metrics">
+            <div><span>Point forecast RMSE</span><strong>16.88 <small>thousand</small></strong><span>Last-value baseline: 80.17 thousand</span></div>
+            <div><span>Inside the interval</span><strong>9 <small>/ 39 observations</small></strong><a href="../data/air-passengers-evidence.csv" download>Download evaluation CSV</a></div>
+          </div>
+          <figcaption>The point forecast improved on the baseline. Interval coverage varied across the three held-out periods. <a href="https://github.com/okamasaya/DIY_AutoML/blob/f8441ec2766ddc1543771bdb76576ce200f92451/docs/EXPERIMENT_FAILURES.md">See the evaluation conditions</a></figcaption>
+        </figure>
+      </section>
+
+      <section id="get-started" class="section container" aria-labelledby="get-started-title">
+        <div class="section-heading">
+          <h2 id="get-started-title">Get started</h2>
+          <p>The <cite>Which Even Monkeys Can Use</cite> tutorials walk through Iris classification and monthly demand forecasting.</p>
+        </div>
+        <div class="edition-grid">
+          <article class="edition">
+            <div class="edition-top">
+              <h3>CLI edition <small>formerly DS</small></h3>
+              <p>Python 3.12 or later</p>
+            </div>
+            <p>Use the command line or Python API to choose data splits, forecast horizons, and candidate models. Review the evaluation from saved results.</p>
+            <div class="copy-box">
+              <code id="install-command">python -m pip install "uc-automail==0.4.1a3"</code>
+              <button id="copy-command" type="button" hidden>Copy</button>
+            </div>
+            <p id="copy-status" class="copy-status" role="status" hidden></p>
+            <div class="card-actions">
+              <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/tutorials/ds.md">CLI tutorial (Japanese)</a>
+              <a href="https://pypi.org/project/uc-automail/0.4.1a3/">PyPI 0.4.1a3</a>
+            </div>
+          </article>
+          <article class="edition edition-bp">
+            <div class="edition-top">
+              <h3>GUI edition <small>formerly BP</small></h3>
+              <p>Windows and macOS</p>
+            </div>
+            <p>Open a CSV, compare classifiers or forecast a time series, then save charts and evaluation results to Excel.</p>
+            <div class="download-row">
+              <a class="button primary" href="https://github.com/okamasaya/DIY_AutoML/releases/tag/bp-v0.1.4">Download GUI 0.1.4</a>
+            </div>
+            <div class="card-actions">
+              <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/tutorials/bp.md">GUI tutorial (Japanese)</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/BP_DESKTOP.md">Desktop guide (Japanese)</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="samples" class="section container" aria-labelledby="samples-title">
+        <div class="section-heading">
+          <h2 id="samples-title">Sample data</h2>
+          <p>Download a CSV and run it as supplied. Try changing the forecast horizon or model candidates after the first run.</p>
+        </div>
+        <div class="samples-grid">
+          <div class="sample-list">
+            <article class="sample">
+              <p class="category">Classification</p>
+              <h3>Iris</h3>
+              <p>Classify three iris species from four measurements. The workbook shows candidate scores and the mistakes made on held-out rows.</p>
+              <a href="../data/iris.csv" download>Download the Iris CSV</a>
+            </article>
+            <article class="sample">
+              <p class="category">Time-series forecasting</p>
+              <h3>Monthly demand</h3>
+              <p>Forecast three months ahead using synthetic monthly data. A second CSV contains both a blank value and a missing row to practice gap checks.</p>
+              <div class="text-links">
+                <a href="../data/monthly-demand.csv" download>Monthly demand CSV</a>
+                <a href="../data/monthly-demand-missing.csv" download>CSV with gaps</a>
+                <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/bp">Comparison guide and sources</a>
+              </div>
+            </article>
+          </div>
+          <figure class="product-preview">
+            <a href="../images/bp-monthly-demand.png" aria-label="Enlarge the monthly demand forecast screenshot">
+              <img src="../images/bp-monthly-demand.png" width="1060" height="880" loading="lazy" alt="Observed monthly demand and a three-period forecast in Time Series Lite">
+            </a>
+            <figcaption>Monthly demand forecast in Time Series Lite</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="approach" class="section container" aria-labelledby="approach-title">
+        <div class="section-heading">
+          <h2 id="approach-title">Evaluation approach</h2>
+          <p>Keep model-selection results, held-out scores, and the rows that missed. Together they help you decide what to check next.</p>
+        </div>
+        <dl class="method-list">
+          <div>
+            <dt>Compare under the same conditions</dt>
+            <dd>Record the training and holdout split. Evaluate candidates and simple baselines on the same rows or at the same forecast origins.</dd>
+          </div>
+          <div>
+            <dt>Inspect where estimates missed</dt>
+            <dd>Inspect misclassifications, misses by period, and the coverage and width of prediction intervals alongside aggregate scores.</dd>
+          </div>
+          <div>
+            <dt>Record failures and revisit assumptions</dt>
+            <dd>Keep the evaluation conditions and rerun steps for failed comparisons and inconclusive results.</dd>
+          </div>
+        </dl>
+        <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/UNCERTAINTY_DESIGN.md">Read the uncertainty design (Japanese)</a>
+      </section>
+
+      <section id="papers" class="section container" aria-labelledby="papers-title">
+        <div class="section-heading">
+          <h2 id="papers-title">Papers and notes</h2>
+          <p>The alpha papers describe the project, how to use it, and how to reproduce the experiments. The PDFs are in Japanese.</p>
+        </div>
+        <div class="papers-grid">
+          <article class="paper">
+            <p class="category">Project overview</p>
+            <h3>Letter</h3>
+            <p>Project history, comparisons with other AutoML tools, and representative results.</p>
+            <a href="../papers/letter.pdf">Read PDF (5 pages)</a>
+          </article>
+          <article class="paper">
+            <p class="category">For users</p>
+            <h3>Full Paper</h3>
+            <p>Worked examples of the underlying methods, CLI and GUI workflows, uncertainty evaluation, and applications in physical AI.</p>
+            <a href="../papers/full-paper.pdf">Read PDF (26 pages)</a>
+          </article>
+          <article class="paper">
+            <p class="category">For developers and researchers</p>
+            <h3>Tech. Note</h3>
+            <p>Failure cases, tests of improvements, open questions, and how to trace individual evaluation rows.</p>
+            <a href="../papers/tech-note.pdf">Read PDF (34 pages)</a>
+          </article>
+        </div>
+        <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/tree/main/docs">Browse documentation and experiment records</a>
+      </section>
+
+      <section id="feedback" class="section container feedback" aria-labelledby="feedback-title">
+        <div>
+          <h2 id="feedback-title">Contact</h2>
+          <p>Send questions and suggestions to <a href="mailto:ucautomail@gmail.com">ucautomail@gmail.com</a>.</p>
+          <p>To share sample data, use <a href="https://www.dropbox.com/scl/fo/vc57wp944dse90unr1qj8/AN9tIJWGsUQShnI1t54EZuE?rlkey=fbfaag22rki9tes6s0dall13n&amp;st=k0z7sy3u&amp;dl=0">the shared Dropbox folder</a>.</p>
+          <p>If a result could not be reproduced, open a GitHub issue with the version and steps to reproduce it.</p>
+        </div>
+        <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/issues">Open GitHub Issues</a>
+      </section>
+    </main>
+
+    <footer class="page-footer container">
+      <span>UC_AutoMaiL · DIY_AutoML Project</span>
+      <a href="#overview">Back to top</a>
+    </footer>
+  </div>
+</body>
+</html>
