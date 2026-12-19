@@ -104,17 +104,18 @@
           <article class="edition">
             <div class="edition-top">
               <h3>CLI版 <small>旧DS版</small></h3>
-              <p>Python 3.12以降</p>
+              <p>Python 3.12以降 · β版（2026年12月20日公開）</p>
             </div>
             <p>Python APIとCLIで、分割、予測先、候補モデルを指定します。保存した評価結果から集計を見直せます。</p>
             <div class="copy-box">
-              <code id="install-command">python -m pip install "uc-automail==0.4.1a3"</code>
+              <code id="install-command">python -m pip install "uc-automail==0.4.1b4"</code>
               <button id="copy-command" type="button" hidden>コピー</button>
             </div>
             <p id="copy-status" class="copy-status" role="status" hidden></p>
             <div class="card-actions">
               <a class="button secondary" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/tutorials/ds.md">CLI版のチュートリアル</a>
-              <a href="https://pypi.org/project/uc-automail/0.4.1a3/">PyPI 0.4.1a3</a>
+              <a href="https://pypi.org/project/uc-automail/0.4.1b4/">PyPI 0.4.1b4</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/PyPI/candidates/0.4.1b4/RELEASE_NOTES.md">β版の変更点・既知の制限</a>
             </div>
           </article>
           <article class="edition edition-bp">
@@ -187,6 +188,7 @@
           </div>
         </dl>
         <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/UNCERTAINTY_DESIGN.md">不確かさの評価設計を読む</a>
+        <p>β版の開発では、テストデータの作成者と解析担当者が役割を交代し、真値を伏せたブラインド解析から問題点を抽出しました。0.4.1b4の正式判定（合成データ412ケース）はFAIL 0件・WARN 3件でした。<a href="https://github.com/okamasaya/DIY_AutoML/blob/main/PyPI/candidates/0.4.1b4/RELEASE_NOTES.md">正式判定と既知の制限</a>・<a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al">公開した試験データと結果</a></p>
       </section>
 
       <section id="papers" class="section container" aria-labelledby="papers-title">
