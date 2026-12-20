@@ -365,6 +365,19 @@ h1, h2, h3 { margin: 0; line-height: 1.25; }
   border-radius: .62rem;
 }
 .paper a { margin-top: auto; padding-top: .4rem; }
+.paper .validation-result { margin-block: .2rem; font-size: .9rem; }
+.benchmark-chart { max-width: 59rem; margin: 0 auto 1.1rem; }
+.benchmark-table-scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
+.benchmark-table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.benchmark-table { width: 100%; min-width: 39rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.benchmark-table caption { padding: .65rem .85rem; text-align: left; font-weight: 660; border-bottom: 1px solid var(--line); }
+.benchmark-table th, .benchmark-table td { padding: .65rem .85rem; border-bottom: 1px solid var(--line); text-align: right; white-space: nowrap; }
+.benchmark-table thead th { background: var(--inset); font-weight: 660; }
+.benchmark-table th:first-child { text-align: left; white-space: normal; }
+.benchmark-table tbody th { font-weight: 500; color: var(--muted); }
+.benchmark-table tbody tr:last-child > * { border-bottom: 0; }
+.benchmark-notes { display: grid; gap: .8rem; margin-top: 1rem; }
+.benchmark-notes > p { color: var(--muted); }
 .feedback { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
 .feedback p { max-width: 42rem; color: var(--muted); }
 .feedback .button { flex-shrink: 0; }

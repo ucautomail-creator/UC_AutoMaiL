@@ -30,6 +30,7 @@
       <a href="#get-started">Install and try</a>
       <a href="#samples">Sample data</a>
       <a href="#blind-samples">Blind-validation data</a>
+      <a href="#crosscheck-results">Benchmark results</a>
       <p>Project</p>
       <a href="#approach">Evaluation approach</a>
       <a href="#papers">Papers and notes</a>
@@ -172,43 +173,94 @@
       <section id="blind-samples" class="section container" aria-labelledby="blind-samples-title">
         <div class="section-heading">
           <h2 id="blind-samples-title">Published blind-validation data</h2>
-          <p>These synthetic datasets were created during UC_AutoMaiL beta development. The ZIP archives include test inputs, reference values and answers, analysis results, and materials for scoring and reproduction. They can be used for reproduction, regression testing, and comparisons with other libraries.</p>
+          <p>Five synthetic dataset archives created during UC_AutoMaiL beta development are available here. Each ZIP contains the original test inputs, reference values and answers, analysis results, scoring materials, and reproduction instructions.</p>
         </div>
         <div class="papers-grid">
           <article class="paper">
             <p class="category">Classification, forecasting and invalid inputs</p>
             <h3>Beta acceptance tests</h3>
             <p>Eight cases covering classification, grouped and chronological splits, forecasting, text in numeric columns, missing values, and duplicate timestamps.</p>
+            <p class="validation-result">The initial development run recorded 5 PASS and 3 FAIL outcomes. Re-running 0.4.1b4 completed all five valid inputs and rejected all three invalid inputs with explanations. No tracebacks occurred.</p>
             <div class="card-actions">
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/beta-acceptance-20261217/beta_acceptance_sample.zip">Acceptance tests ZIP</a>
-              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/beta-acceptance-20261217">Results and reproduction (Japanese)</a>
+              <a href="../data/blind-validation/beta_acceptance_sample.zip" download>Inputs, answers and results ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/beta-acceptance-20261217/RESULTS.md">Review (Japanese)</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/beta-acceptance-20261217">Reproduction and materials (Japanese)</a>
             </div>
           </article>
           <article class="paper">
             <p class="category">Physical models and numerical stability</p>
             <h3>Rounds 6 and 7</h3>
             <p>Estimation with Ohm's law, deviations from the physical model, measurement bias, and stress tests with extreme constraint coefficients.</p>
+            <p class="validation-result">Estimation succeeded in all 1,920 Round 6 trials and all 2,048 Round 7 trials. The constraint API re-test with 0.4.1b4 recorded 21 PASS, 1 WARN, and 0 FAIL.</p>
             <div class="card-actions">
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/ohm-law-blind-20261218/round6_ohm_law_sample.zip">Round 6 ZIP</a>
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/ohm-law-blind-20261218/round7_ohm_law_stress_sample.zip">Round 7 ZIP</a>
-              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/ohm-law-blind-20261218">Results and reproduction (Japanese)</a>
+              <a href="../data/blind-validation/round6_ohm_law_sample.zip" download>Round 6 ZIP</a>
+              <a href="../data/blind-validation/round7_ohm_law_stress_sample.zip" download>Round 7 ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/ohm-law-blind-20261218/RESULTS.md">Review (Japanese)</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/ohm-law-blind-20261218">Reproduction and materials (Japanese)</a>
             </div>
           </article>
           <article class="paper">
             <p class="category">Error calibration and business data</p>
             <h3>Rounds 8 and 9</h3>
             <p>Error calibration for approximate physical constraints, plus 28 cases on churn, plan comparisons, sales forecasts and order values, including leakage and changes of units.</p>
+            <p class="validation-result">All 11,520 Round 8 estimates succeeded. After the analyst inspected and prepared the Round 9 data, all 28 submitted answers were within tolerance and 27 intervals contained the reference value.</p>
             <div class="card-actions">
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/blind-round8-9-20261218/round8_tau_strata_sample.zip">Round 8 ZIP</a>
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/blind-round8-9-20261218/round9_field_questions_sample.zip">Round 9 ZIP</a>
-              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/blind-round8-9-20261218">Results and reproduction (Japanese)</a>
+              <a href="../data/blind-validation/round8_tau_strata_sample.zip" download>Round 8 ZIP</a>
+              <a href="../data/blind-validation/round9_field_questions_sample.zip" download>Round 9 ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/blind-round8-9-20261218/RESULTS.md">Review (Japanese)</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/blind-round8-9-20261218">Reproduction and materials (Japanese)</a>
             </div>
           </article>
         </div>
         <div class="text-links">
           <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al">All validation samples and workflow (GitHub)</a>
-          <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/library-crosscheck-20261220/README.en.md">Comparison with AutoGluon and H2O</a>
-          <a class="detail-link" href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/library-crosscheck-20261220/benchmark_results.zip">Comparison results and reproduction code ZIP</a>
+          <a class="detail-link" href="../data/blind-validation/SHA256SUMS.txt" download>Download SHA-256 checksums</a>
+          <a class="detail-link" href="#crosscheck-results">See comparison with AutoGluon and H2O</a>
+        </div>
+      </section>
+
+      <section id="crosscheck-results" class="section container" aria-labelledby="crosscheck-results-title">
+        <div class="section-heading">
+          <h2 id="crosscheck-results-title">Beta validation and three-library comparison</h2>
+          <p>Formal validation of 0.4.1b4 on 412 synthetic cases recorded <strong>0 FAIL and 3 WARN</strong>. On December 20, 2026, UC_AutoMaiL, AutoGluon and H2O-3 were compared on the published blind-validation data using common training and holdout partitions or forecast origins. <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/PyPI/candidates/0.4.1b4/RELEASE_NOTES.md">Formal validation and known limitations (Japanese)</a></p>
+        </div>
+        <figure class="product-preview benchmark-chart">
+          <a href="../data/blind-validation/churn_f1.png" aria-label="Enlarge the churn prediction F1 chart">
+            <img src="../data/blind-validation/churn_f1.png" width="1530" height="765" loading="lazy" alt="Across nine churn cases, all three libraries scored about 0.94 on raw internal holdouts, about 0.68 on independent new data, and 0.77–0.79 on independent new data after common preparation.">
+          </a>
+          <figcaption>Mean macro F1 across nine churn cases. Removing unavailable features and addressing duplicated or grouped records improved independent-data scores for all three libraries.</figcaption>
+        </figure>
+        <div class="benchmark-table-scroll" tabindex="0" role="region" aria-label="Three-library benchmark table">
+          <table class="benchmark-table">
+            <caption>Selected comparison metrics (December 20, 2026)</caption>
+            <thead><tr><th scope="col">Metric</th><th scope="col">UC_AutoMaiL</th><th scope="col">AutoGluon</th><th scope="col">H2O-3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Churn, raw internal F1</th><td>0.9406</td><td>0.9404</td><td>0.9343</td></tr>
+              <tr><th scope="row">Churn, raw independent F1</th><td>0.6789</td><td>0.6761</td><td>0.6861</td></tr>
+              <tr><th scope="row">Churn, prepared independent F1</th><td>0.7931</td><td>0.7871</td><td>0.7735</td></tr>
+              <tr><th scope="row">Prepared sales forecasts within 5% error</th><td>7/7</td><td>7/7</td><td>3/7</td></tr>
+              <tr><th scope="row">T02 forecast RMSE (48 points)</th><td>0.01239</td><td>0.00949</td><td>0.55468</td></tr>
+              <tr><th scope="row">Round 7 voltage RMSE (V, supplementary)</th><td>0.80082</td><td>0.42888</td><td>0.38979</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="benchmark-notes">
+          <p>The comparison covered 19 classification conditions, 15 forecasting conditions and 6,848 physical estimation trials. Each approach performed well under different conditions. H2O-3 used a lag-regression workflow for forecasting, and the supplementary physical comparison used supervised residual correction with calibration labels. These are retrospective results on the published synthetic datasets.</p>
+          <p>The validation ZIPs above provide the input data. The benchmark ZIP contains common partitions, individual predictions, metrics, and reproduction code. All seven result CSVs matched their original SHA-256 digests after extracting the ZIP and rescoring.</p>
+          <div class="text-links">
+            <a class="button primary" href="../data/blind-validation/benchmark_results.zip" download>Comparison results and code ZIP</a>
+            <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/library-crosscheck-20261220/README.en.md">Benchmark report</a>
+            <a class="detail-link" href="../data/blind-validation/SHA256SUMS.txt" download>SHA-256</a>
+          </div>
+          <div class="text-links" aria-label="Detailed metric CSV files">
+            <a href="../data/blind-validation/summary/churn_comparison.csv" download>Churn comparison CSV</a>
+            <a href="../data/blind-validation/summary/classification_metrics.csv" download>Classification CSV</a>
+            <a href="../data/blind-validation/summary/forecast_holdout_metrics.csv" download>Forecast holdout CSV</a>
+            <a href="../data/blind-validation/summary/forecast_holdout_predictions.csv" download>Holdout predictions CSV</a>
+            <a href="../data/blind-validation/summary/forecast_next_metrics.csv" download>Next forecasts CSV</a>
+            <a href="../data/blind-validation/summary/physics_metrics.csv" download>Physical estimation CSV</a>
+            <a href="../data/blind-validation/summary/shared_statistical_12_cases.csv" download>Shared statistics CSV</a>
+          </div>
         </div>
       </section>
 
