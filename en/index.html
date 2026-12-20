@@ -29,6 +29,7 @@
       <p>Getting started</p>
       <a href="#get-started">Install and try</a>
       <a href="#samples">Sample data</a>
+      <a href="#blind-samples">Blind-validation data</a>
       <p>Project</p>
       <a href="#approach">Evaluation approach</a>
       <a href="#papers">Papers and notes</a>
@@ -168,6 +169,45 @@
         </div>
       </section>
 
+      <section id="blind-samples" class="section container" aria-labelledby="blind-samples-title">
+        <div class="section-heading">
+          <h2 id="blind-samples-title">Published blind-validation data</h2>
+          <p>These synthetic datasets were created during UC_AutoMaiL beta development. The ZIP archives include test inputs, reference values and answers, analysis results, and materials for scoring and reproduction. They can be used for reproduction, regression testing, and comparisons with other libraries.</p>
+        </div>
+        <div class="papers-grid">
+          <article class="paper">
+            <p class="category">Classification, forecasting and invalid inputs</p>
+            <h3>Beta acceptance tests</h3>
+            <p>Eight cases covering classification, grouped and chronological splits, forecasting, text in numeric columns, missing values, and duplicate timestamps.</p>
+            <div class="card-actions">
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/beta-acceptance-20261217/beta_acceptance_sample.zip">Acceptance tests ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/beta-acceptance-20261217">Results and reproduction (Japanese)</a>
+            </div>
+          </article>
+          <article class="paper">
+            <p class="category">Physical models and numerical stability</p>
+            <h3>Rounds 6 and 7</h3>
+            <p>Estimation with Ohm's law, deviations from the physical model, measurement bias, and stress tests with extreme constraint coefficients.</p>
+            <div class="card-actions">
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/ohm-law-blind-20261218/round6_ohm_law_sample.zip">Round 6 ZIP</a>
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/ohm-law-blind-20261218/round7_ohm_law_stress_sample.zip">Round 7 ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/ohm-law-blind-20261218">Results and reproduction (Japanese)</a>
+            </div>
+          </article>
+          <article class="paper">
+            <p class="category">Error calibration and business data</p>
+            <h3>Rounds 8 and 9</h3>
+            <p>Error calibration for approximate physical constraints, plus 28 cases on churn, plan comparisons, sales forecasts and order values, including leakage and changes of units.</p>
+            <div class="card-actions">
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/blind-round8-9-20261218/round8_tau_strata_sample.zip">Round 8 ZIP</a>
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/blind-round8-9-20261218/round9_field_questions_sample.zip">Round 9 ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/blind-round8-9-20261218">Results and reproduction (Japanese)</a>
+            </div>
+          </article>
+        </div>
+        <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al">All validation samples and workflow (GitHub)</a>
+      </section>
+
       <section id="approach" class="section container" aria-labelledby="approach-title">
         <div class="section-heading">
           <h2 id="approach-title">Evaluation approach</h2>
@@ -188,7 +228,7 @@
           </div>
         </dl>
         <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/UNCERTAINTY_DESIGN.md">Read the uncertainty design (Japanese)</a>
-        <p>During beta development, test data creators and analysts exchanged roles and used blinded analyses with hidden ground truth to identify problems. Formal validation of 0.4.1b4 on 412 synthetic cases recorded zero FAIL and three WARN outcomes. <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/PyPI/candidates/0.4.1b4/RELEASE_NOTES.md">Formal validation and known limitations (Japanese)</a> · <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al">Published test data and results</a></p>
+        <p>During beta development, test data creators and analysts exchanged roles and used blinded analyses with hidden ground truth to identify problems. Formal validation of 0.4.1b4 on 412 synthetic cases recorded zero FAIL and three WARN outcomes. <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/PyPI/candidates/0.4.1b4/RELEASE_NOTES.md">Formal validation and known limitations (Japanese)</a> · <a href="#blind-samples">Published test data and results</a></p>
       </section>
 
       <section id="papers" class="section container" aria-labelledby="papers-title">

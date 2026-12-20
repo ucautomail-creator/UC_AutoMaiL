@@ -29,6 +29,7 @@
       <p>使い方</p>
       <a href="#get-started">導入・チュートリアル</a>
       <a href="#samples">サンプルデータ</a>
+      <a href="#blind-samples">ブラインド検証データ</a>
       <p>プロジェクト</p>
       <a href="#approach">評価の考え方</a>
       <a href="#papers">論文・技術資料</a>
@@ -168,6 +169,45 @@
         </div>
       </section>
 
+      <section id="blind-samples" class="section container" aria-labelledby="blind-samples-title">
+        <div class="section-heading">
+          <h2 id="blind-samples-title">公開ブラインド検証データ</h2>
+          <p>UC_AutoMaiLのβ版開発で作成した合成データです。ZIPには検証時の入力、参照値・正解、解析結果、採点と再現の資料を含みます。公開後は再現実験、改修後の回帰確認、他のライブラリとの比較にも利用できます。</p>
+        </div>
+        <div class="papers-grid">
+          <article class="paper">
+            <p class="category">分類・時系列・異常入力</p>
+            <h3>β版受け入れテスト</h3>
+            <p>全8ケース。通常の分類、グループ・時刻順分割、時系列予測、文字列の混在、欠損や重複時刻を含む入力。</p>
+            <div class="card-actions">
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/beta-acceptance-20261217/beta_acceptance_sample.zip">受け入れテスト ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/beta-acceptance-20261217">結果・再現手順</a>
+            </div>
+          </article>
+          <article class="paper">
+            <p class="category">物理モデル・数値安定性</p>
+            <h3>第6・7回</h3>
+            <p>オームの法則による測定値の推定、物理モデルのずれ、測定の偏り、極端な拘束係数での追加ストレステスト。</p>
+            <div class="card-actions">
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/ohm-law-blind-20261218/round6_ohm_law_sample.zip">第6回 ZIP</a>
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/ohm-law-blind-20261218/round7_ohm_law_stress_sample.zip">第7回 ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/ohm-law-blind-20261218">結果・再現手順</a>
+            </div>
+          </article>
+          <article class="paper">
+            <p class="category">誤差の校正・業務データ</p>
+            <h3>第8・9回</h3>
+            <p>近似的な物理拘束の誤差校正と、解約予測・プラン比較・売上予測・注文金額の28問。リークや単位の変更なども含みます。</p>
+            <div class="card-actions">
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/blind-round8-9-20261218/round8_tau_strata_sample.zip">第8回 ZIP</a>
+              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/blind-round8-9-20261218/round9_field_questions_sample.zip">第9回 ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/blind-round8-9-20261218">結果・再現手順</a>
+            </div>
+          </article>
+        </div>
+        <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al">検証サンプルの一覧・公開手順（GitHub）</a>
+      </section>
+
       <section id="approach" class="section container" aria-labelledby="approach-title">
         <div class="section-heading">
           <h2 id="approach-title">評価の考え方</h2>
@@ -188,7 +228,7 @@
           </div>
         </dl>
         <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/blob/main/docs/UNCERTAINTY_DESIGN.md">不確かさの評価設計を読む</a>
-        <p>β版の開発では、テストデータの作成者と解析担当者が役割を交代し、真値を伏せたブラインド解析から問題点を抽出しました。0.4.1b4の正式判定（合成データ412ケース）はFAIL 0件・WARN 3件でした。<a href="https://github.com/okamasaya/DIY_AutoML/blob/main/PyPI/candidates/0.4.1b4/RELEASE_NOTES.md">正式判定と既知の制限</a>・<a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al">公開した試験データと結果</a></p>
+        <p>β版の開発では、テストデータの作成者と解析担当者が役割を交代し、真値を伏せたブラインド解析から問題点を抽出しました。0.4.1b4の正式判定（合成データ412ケース）はFAIL 0件・WARN 3件でした。<a href="https://github.com/okamasaya/DIY_AutoML/blob/main/PyPI/candidates/0.4.1b4/RELEASE_NOTES.md">正式判定と既知の制限</a>・<a href="#blind-samples">公開した試験データと結果</a></p>
       </section>
 
       <section id="papers" class="section container" aria-labelledby="papers-title">
