@@ -30,6 +30,7 @@
       <a href="#get-started">導入・チュートリアル</a>
       <a href="#samples">サンプルデータ</a>
       <a href="#blind-samples">ブラインド検証データ</a>
+      <a href="#crosscheck-results">比較検証結果</a>
       <p>プロジェクト</p>
       <a href="#approach">評価の考え方</a>
       <a href="#papers">論文・技術資料</a>
@@ -172,43 +173,94 @@
       <section id="blind-samples" class="section container" aria-labelledby="blind-samples-title">
         <div class="section-heading">
           <h2 id="blind-samples-title">公開ブラインド検証データ</h2>
-          <p>UC_AutoMaiLのβ版開発で作成した合成データです。ZIPには検証時の入力、参照値・正解、解析結果、採点と再現の資料を含みます。公開後は再現実験、改修後の回帰確認、他のライブラリとの比較にも利用できます。</p>
+          <p>UC_AutoMaiLのβ版開発で作成した合成データ5本を公開しています。各ZIPに検証時の入力データ、正解・参照値、解析結果、採点資料、再現手順を収録しています。このサイトからダウンロードして、検証の全過程を確認できます。</p>
         </div>
         <div class="papers-grid">
           <article class="paper">
             <p class="category">分類・時系列・異常入力</p>
             <h3>β版受け入れテスト</h3>
             <p>全8ケース。通常の分類、グループ・時刻順分割、時系列予測、文字列の混在、欠損や重複時刻を含む入力。</p>
+            <p class="validation-result">開発時は5件PASS・3件FAIL。0.4.1b4での再実行では正常5件が完了し、不正入力3件は理由付きで終了。トレースバックは0件でした。</p>
             <div class="card-actions">
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/beta-acceptance-20261217/beta_acceptance_sample.zip">受け入れテスト ZIP</a>
-              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/beta-acceptance-20261217">結果・再現手順</a>
+              <a href="data/blind-validation/beta_acceptance_sample.zip" download>入力・正解・結果 ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/beta-acceptance-20261217/RESULTS.md">総評</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/beta-acceptance-20261217">再現手順・全資料</a>
             </div>
           </article>
           <article class="paper">
             <p class="category">物理モデル・数値安定性</p>
             <h3>第6・7回</h3>
             <p>オームの法則による測定値の推定、物理モデルのずれ、測定の偏り、極端な拘束係数での追加ストレステスト。</p>
+            <p class="validation-result">第6回1,920試行・第7回2,048試行で推定に成功。0.4.1b4での拘束API再試験は21件PASS・1件WARN・0件FAILでした。</p>
             <div class="card-actions">
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/ohm-law-blind-20261218/round6_ohm_law_sample.zip">第6回 ZIP</a>
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/ohm-law-blind-20261218/round7_ohm_law_stress_sample.zip">第7回 ZIP</a>
-              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/ohm-law-blind-20261218">結果・再現手順</a>
+              <a href="data/blind-validation/round6_ohm_law_sample.zip" download>第6回 ZIP</a>
+              <a href="data/blind-validation/round7_ohm_law_stress_sample.zip" download>第7回 ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/ohm-law-blind-20261218/RESULTS.md">総評</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/ohm-law-blind-20261218">再現手順・全資料</a>
             </div>
           </article>
           <article class="paper">
             <p class="category">誤差の校正・業務データ</p>
             <h3>第8・9回</h3>
             <p>近似的な物理拘束の誤差校正と、解約予測・プラン比較・売上予測・注文金額の28問。リークや単位の変更なども含みます。</p>
+            <p class="validation-result">第8回は全11,520推定行が成功。第9回は解析担当がデータを確認・加工した最終回答28問すべてが許容誤差内（区間内27問）でした。</p>
             <div class="card-actions">
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/blind-round8-9-20261218/round8_tau_strata_sample.zip">第8回 ZIP</a>
-              <a href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/blind-round8-9-20261218/round9_field_questions_sample.zip">第9回 ZIP</a>
-              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/blind-round8-9-20261218">結果・再現手順</a>
+              <a href="data/blind-validation/round8_tau_strata_sample.zip" download>第8回 ZIP</a>
+              <a href="data/blind-validation/round9_field_questions_sample.zip" download>第9回 ZIP</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/blind-round8-9-20261218/RESULTS.md">総評</a>
+              <a href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al/blind-round8-9-20261218">再現手順・全資料</a>
             </div>
           </article>
         </div>
         <div class="text-links">
           <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/tree/main/data/samples/uc_al">検証サンプルの一覧・公開手順（GitHub）</a>
-          <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/library-crosscheck-20261220/README.md">AutoGluon・H2Oとの比較結果</a>
-          <a class="detail-link" href="https://raw.githubusercontent.com/okamasaya/DIY_AutoML/main/data/samples/uc_al/library-crosscheck-20261220/benchmark_results.zip">比較結果・再現コード ZIP</a>
+          <a class="detail-link" href="data/blind-validation/SHA256SUMS.txt" download>ダウンロードのSHA-256</a>
+          <a class="detail-link" href="#crosscheck-results">AutoGluon・H2Oとの比較結果を見る</a>
+        </div>
+      </section>
+
+      <section id="crosscheck-results" class="section container" aria-labelledby="crosscheck-results-title">
+        <div class="section-heading">
+          <h2 id="crosscheck-results-title">β版の品質検証と3パッケージの比較結果</h2>
+          <p>0.4.1b4は合成データ412ケースの正式判定で<strong>FAIL 0件・WARN 3件</strong>でした。2026年12月20日、公開済みのブラインド検証データを使い、UC_AutoMaiL、AutoGluon、H2O-3を同じ学習・保留分割や予測時点で比較しました。 <a href="https://github.com/okamasaya/DIY_AutoML/blob/main/PyPI/candidates/0.4.1b4/RELEASE_NOTES.md">正式判定・既知の制限</a></p>
+        </div>
+        <figure class="product-preview benchmark-chart">
+          <a href="data/blind-validation/churn_f1.png" aria-label="解約予測のF1比較グラフを拡大">
+            <img src="data/blind-validation/churn_f1.png" width="1530" height="765" loading="lazy" alt="解約予測9問。未加工の内部F1は3パッケージとも0.94前後、独立newでは0.68前後。共通加工後の独立newは0.77〜0.79。">
+          </a>
+          <figcaption>解約予測9問の平均macro F1。漏洩する列や重複を処理すると、3パッケージの独立した新規データでの成績が改善しました。</figcaption>
+        </figure>
+        <div class="benchmark-table-scroll" tabindex="0" role="region" aria-label="3パッケージの評価値比較表">
+          <table class="benchmark-table">
+            <caption>主要な比較指標（2026年12月20日実行）</caption>
+            <thead><tr><th scope="col">評価指標</th><th scope="col">UC_AutoMaiL</th><th scope="col">AutoGluon</th><th scope="col">H2O-3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">解約予測・未加工の内部F1</th><td>0.9406</td><td>0.9404</td><td>0.9343</td></tr>
+              <tr><th scope="row">解約予測・未加工の新規F1</th><td>0.6789</td><td>0.6761</td><td>0.6861</td></tr>
+              <tr><th scope="row">解約予測・加工後の新規F1</th><td>0.7931</td><td>0.7871</td><td>0.7735</td></tr>
+              <tr><th scope="row">売上予測・加工後に誤差5%以内</th><td>7/7</td><td>7/7</td><td>3/7</td></tr>
+              <tr><th scope="row">時系列T02のRMSE（48点）</th><td>0.01239</td><td>0.00949</td><td>0.55468</td></tr>
+              <tr><th scope="row">第7回・電圧推定RMSE（V、補足比較）</th><td>0.80082</td><td>0.42888</td><td>0.38979</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="benchmark-notes">
+          <p>分類19条件、時系列15条件、物理推定6,848試行を比較しました。各方式には得意な条件があります。H2O-3の時系列はラグ回帰、物理推定の比較ライブラリは校正ラベルを使った教師あり残差補正を用いました。結果は公開済みの合成データによる比較です。</p>
+          <p>入力データは上の検証ZIPに、共通分割・個別予測・評価指標・再現コードは比較結果ZIPに収録しています。展開・再採点した7種類の結果CSVが元の集計とSHA-256で一致したことも確認済みです。</p>
+          <div class="text-links">
+            <a class="button primary" href="data/blind-validation/benchmark_results.zip" download>比較結果・再現コード ZIP</a>
+            <a class="detail-link" href="https://github.com/okamasaya/DIY_AutoML/blob/main/data/samples/uc_al/library-crosscheck-20261220/README.md">比較の総評・検証条件</a>
+            <a class="detail-link" href="data/blind-validation/SHA256SUMS.txt" download>SHA-256</a>
+          </div>
+          <div class="text-links" aria-label="詳細結果CSV">
+            <a href="data/blind-validation/summary/churn_comparison.csv" download>解約予測比較CSV</a>
+            <a href="data/blind-validation/summary/classification_metrics.csv" download>分類結果CSV</a>
+            <a href="data/blind-validation/summary/forecast_holdout_metrics.csv" download>時系列保留結果CSV</a>
+            <a href="data/blind-validation/summary/forecast_holdout_predictions.csv" download>時系列保留点別CSV</a>
+            <a href="data/blind-validation/summary/forecast_next_metrics.csv" download>次点予測結果CSV</a>
+            <a href="data/blind-validation/summary/physics_metrics.csv" download>物理推定結果CSV</a>
+            <a href="data/blind-validation/summary/shared_statistical_12_cases.csv" download>共通統計結果CSV</a>
+          </div>
         </div>
       </section>
 
